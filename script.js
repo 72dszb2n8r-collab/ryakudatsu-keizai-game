@@ -1,7 +1,3 @@
-// =========================
-// 略奪経済ゲーム Version 1.0
-// =========================
-
 const vaultMoney = document.getElementById("vaultMoney");
 
 const offlineBtn = document.getElementById("offlineBtn");
@@ -9,75 +5,103 @@ const onlineBtn = document.getElementById("onlineBtn");
 const ruleBtn = document.getElementById("ruleBtn");
 const settingBtn = document.getElementById("settingBtn");
 
-let bank = 5;
+let players = [];
+let vault = 5;
 
-vaultMoney.textContent = bank + "$";
+function startOfflineGame() {
 
-// ------------------------
+    players = [];
 
-offlineBtn.addEventListener("click", () => {
+    for (let i = 1; i <= 8; i++) {
+        players.push({
+            name: i === 1 ? "あなた" : "CPU" + (i - 1),
+            money: 500
+        });
+    }
 
-    alert(
-`オフラインモード
+    alert("オフラインゲーム開始！\nあなた VS CPU7人");
 
-Version1では
+    nextRound();
+}
 
-・人数選択
-・プレイヤー名入力
-・ゲーム開始
+function nextRound() {
 
-を追加します！`
+    const action = prompt(
+`行動を選んでください
+
+1 = 労働
+2 = 強盗
+3 = 支配
+4 = 逮捕`
     );
 
-});
+    const actions = [];
 
-// ------------------------
+    switch(action){
 
-onlineBtn.addEventListener("click", () => {
+        case "1":
+            actions.push("労働");
+            break;
+
+        case "2":
+            actions.push("強盗");
+            break;
+
+        case "3":
+            actions.push("支配");
+            break;
+
+        case "4":
+            actions.push("逮捕");
+            break;
+
+        default:
+            alert("もう一度選んでください");
+            nextRound();
+            return;
+    }
+
+    const cpuActions = ["労働","強盗","支配","逮捕"];
+
+    for(let i=1;i<8;i++){
+
+        actions.push(
+            cpuActions[Math.floor(Math.random()*4)]
+        );
+
+    }
+
+    let workers = actions.filter(a=>a==="労働").length;
+    let robbers = actions.filter(a=>a==="強盗").length;
+    let rulers = actions.filter(a=>a==="支配").length;
+    let police = actions.filter(a=>a==="逮捕").length;
+
+    vault += workers;
+
+    vaultMoney.innerText = vault + "$";
 
     alert(
-`オンライン機能は現在開発中です！
+`結果
 
-Version2で追加予定です。`
+労働:${workers}
+強盗:${robbers}
+支配:${rulers}
+逮捕:${police}
+
+現在の金庫:${vault}$`
     );
+}
 
-});
+offlineBtn.onclick = startOfflineGame;
 
-// ------------------------
+onlineBtn.onclick = () => {
+    alert("オンラインモードは開発中！");
+};
 
-ruleBtn.addEventListener("click", () => {
+ruleBtn.onclick = () => {
+    alert("ルール画面は開発中！");
+};
 
-alert(`
-
-【略奪経済ゲーム】
-
-初期金庫：5$
-
-行動
-
-・労働
-・強盗
-・支配
-・逮捕
-
-全21ラウンド
-
-8人まで遊べます。
-
-Version1ではルール画面のみ実装しています。
-
-`);
-
-});
-
-// ------------------------
-
-settingBtn.addEventListener("click", () => {
-
-alert(`
-
-設定画面は現在開発中です。
-
-`);
-
-});
+settingBtn.onclick = () => {
+    alert("設定画面は開発中！");
+};
