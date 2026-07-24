@@ -1,47 +1,107 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>略奪経済ゲーム</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>略奪経済ゲーム</title>
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <div class="container">
 
-  <h1>💰 略奪経済ゲーム 💰</h1>
+    <h1>💰 略奪経済ゲーム 💰</h1>
 
-  <p class="sub">
-    心理戦で金庫を支配せよ
-  </p>
+    <p class="sub">
+        心理戦で金庫を支配せよ
+    </p>
 
-  <div class="vault">
-    🏦 金庫
-    <div id="vaultMoney">5$</div>
-  </div>
+    <div class="vault">
+        🏦 金庫
+        <div id="vaultMoney">5$</div>
+    </div>
 
-  <button id="offlineBtn">
-    🎮 オフラインで遊ぶ
-  </button>
+    <div id="setupScreen">
 
-  <button id="onlineBtn">
-    🌐 オンラインで遊ぶ
-  </button>
+        <h2>ゲーム設定</h2>
 
-  <button id="ruleBtn">
-    📖 ルール
-  </button>
+        <div class="settingBox">
 
-  <button id="settingBtn">
-    ⚙️ 設定
-  </button>
+            <h3>👤 人間プレイヤー</h3>
 
-  <footer>
-    Version 1.0
-  </footer>
+            <button id="humanMinus">－</button>
+
+            <span id="humanCount">1</span>
+
+            <button id="humanPlus">＋</button>
+
+        </div>
+
+        <div class="settingBox">
+
+            <h3>🤖 CPU</h3>
+
+            <button id="cpuMinus">－</button>
+
+            <span id="cpuCount">7</span>
+
+            <button id="cpuPlus">＋</button>
+
+        </div>
+
+        <h2>
+
+            合計
+
+            <span id="totalCount">8</span>
+
+            /12人
+
+        </h2>
+
+        <button id="startBtn">
+
+            🎮 ゲーム開始
+
+        </button>
+
+    </div>
+
+    <div id="gameScreen" style="display:none;">
+
+        <h2>
+
+            ラウンド
+
+            <span id="round">1</span>
+
+            /21
+
+        </h2>
+
+        <div id="playerList"></div>
+
+        <div class="actionButtons">
+
+            <button id="workBtn">⚒️ 労働</button>
+
+            <button id="robBtn">🥷 強盗</button>
+
+            <button id="ruleBtn">👑 支配</button>
+
+            <button id="policeBtn">👮 逮捕</button>
+
+        </div>
+
+        <div id="resultBox">
+
+            ゲーム開始を押してください。
+
+        </div>
+
+    </div>
 
 </div>
 
