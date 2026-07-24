@@ -1,107 +1,122 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>略奪経済ゲーム</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>略奪経済ゲーム</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>💰 略奪経済ゲーム 💰</h1>
+  <h1>💰 略奪経済ゲーム 💰</h1>
 
-    <p class="sub">
-        心理戦で金庫を支配せよ
-    </p>
+  <p class="sub">
+    心理戦で金庫を支配せよ
+  </p>
 
-    <div class="vault">
-        🏦 金庫
-        <div id="vaultMoney">5$</div>
-    </div>
+  <div class="vault">
+    🏦 金庫
+    <div id="vaultMoney">5$</div>
+  </div>
 
-    <div id="setupScreen">
+  <!-- ホーム画面 -->
+  <div id="homeScreen">
 
-        <h2>ゲーム設定</h2>
+    <button id="offlineBtn">🎮 オフラインで遊ぶ</button>
 
-        <div class="settingBox">
+    <button id="onlineBtn">🌐 オンラインで遊ぶ</button>
 
-            <h3>👤 人間プレイヤー</h3>
+    <button id="ruleBtn">📖 ルール</button>
 
-            <button id="humanMinus">－</button>
+    <button id="settingBtn">⚙️ 設定</button>
 
-            <span id="humanCount">1</span>
+  </div>
 
-            <button id="humanPlus">＋</button>
+  <!-- ゲーム設定 -->
+  <div id="setupScreen" style="display:none;">
 
-        </div>
+    <h2>ゲーム設定</h2>
 
-        <div class="settingBox">
+    <p>👤 人間プレイヤー</p>
 
-            <h3>🤖 CPU</h3>
+    <div class="counter">
 
-            <button id="cpuMinus">－</button>
+      <button id="humanMinus">－</button>
 
-            <span id="cpuCount">7</span>
+      <span id="humanCount">1</span>
 
-            <button id="cpuPlus">＋</button>
-
-        </div>
-
-        <h2>
-
-            合計
-
-            <span id="totalCount">8</span>
-
-            /12人
-
-        </h2>
-
-        <button id="startBtn">
-
-            🎮 ゲーム開始
-
-        </button>
+      <button id="humanPlus">＋</button>
 
     </div>
 
-    <div id="gameScreen" style="display:none;">
+    <p>🤖 CPU</p>
 
-        <h2>
+    <div class="counter">
 
-            ラウンド
+      <button id="cpuMinus">－</button>
 
-            <span id="round">1</span>
+      <span id="cpuCount">7</span>
 
-            /21
-
-        </h2>
-
-        <div id="playerList"></div>
-
-        <div class="actionButtons">
-
-            <button id="workBtn">⚒️ 労働</button>
-
-            <button id="robBtn">🥷 強盗</button>
-
-            <button id="ruleBtn">👑 支配</button>
-
-            <button id="policeBtn">👮 逮捕</button>
-
-        </div>
-
-        <div id="resultBox">
-
-            ゲーム開始を押してください。
-
-        </div>
+      <button id="cpuPlus">＋</button>
 
     </div>
+
+    <h3>
+
+      合計
+
+      <span id="totalCount">8</span>
+
+      /12人
+
+    </h3>
+
+    <button id="startBtn">
+
+      ▶ ゲーム開始
+
+    </button>
+
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="gameScreen" style="display:none;">
+
+    <h2>
+
+      ラウンド
+
+      <span id="roundText">1</span>
+
+      /21
+
+    </h2>
+
+    <div id="playerList"></div>
+
+    <div class="actions">
+
+      <button id="workBtn">⚒️ 労働</button>
+
+      <button id="robBtn">🥷 強盗</button>
+
+      <button id="ruleActionBtn">👑 支配</button>
+
+      <button id="policeBtn">👮 逮捕</button>
+
+    </div>
+
+    <div id="resultBox">
+
+      行動を選んでください！
+
+    </div>
+
+  </div>
 
 </div>
 
