@@ -345,3 +345,25 @@ if(robbers > 0){
     }
 
 }
+// 支配
+
+if(rulers === 1){
+
+    resultBox.innerHTML += "<br><br>👑 支配者が現れました！";
+    resultBox.innerHTML += "<br>誰に何$配るかを決められます。（次で実装）";
+
+}
+
+if(rulers >= 2){
+
+    vault -= 3;
+
+    if(vault < 0){
+        vault = 0;
+    }
+
+    document.getElementById("vaultMoney").innerText = vault + "$";
+
+    resultBox.innerHTML += "<br><br>⚠️ 支配が2人以上いたため金庫から3$失われた！";
+
+}
