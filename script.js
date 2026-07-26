@@ -269,50 +269,30 @@ CPUが行動を選んでいます...`;
 // =========================
 
 function cpuTurn(){
+let cpuActions = [];
+let workers = 0;
+let robbers = 0;
+let police = 0;
+let rulers = 0;
 
-    let cpuActions = [];
-    let workers = 0;
+if(playerAction === "労働") workers++;
+if(playerAction === "強盗") robbers++;
+if(playerAction === "逮捕") police++;
+if(playerAction === "支配") rulers++;
 
-    if(playerAction === "労働"){
-        workers++;
-    }
+let text = "";
 
-    let text = "";
+for(let i = 1; i <= cpus; i++){
 
-    for(let i = 1; i <= cpus; i++){
+    const action = actions[Math.floor(Math.random() * actions.length)];
 
-        const action = actions[Math.floor(Math.random()*4)];
+    cpuActions.push(action);
 
-        cpuActions.push(action);
+    if(action === "労働") workers++;
+    if(action === "強盗") robbers++;
+    if(action === "逮捕") police++;
+    if(action === "支配") rulers++;
 
-        if(action === "労働"){
-            workers++;
-        }
-
-        text += `<br>🤖 CPU${i} は「${action}」を選びました！`;
-
-    }
-
-    // 労働分を金庫へ
-    let vault = Number(
-        document.getElementById("vaultMoney").innerText.replace("$","")
-    );
-
-    vault += workers;
-
-    // 全員労働ボーナス
-    if(workers === humans + cpus){
-
-        vault += 10;
-
-        text += "<br><br>🎉 全員労働！金庫に+10$ボーナス！";
-
-    }
-
-    document.getElementById("vaultMoney").innerText = vault + "$";
-
-    resultBox.innerHTML +=
-        text +
-        `<br><br>🏦 金庫：${vault}$`;
-
+    text += `<br>🤖 CPU${i} は「${action}」を選びました！`;
 }
+    ｝
