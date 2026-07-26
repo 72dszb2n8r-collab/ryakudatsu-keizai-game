@@ -296,3 +296,15 @@ for(let i = 1; i <= cpus; i++){
     text += `<br>🤖 CPU${i} は「${action}」を選びました！`;
 }
     ｝
+resultBox.innerHTML += "<br><br>" + text;
+
+let vault = parseInt(document.getElementById("vaultMoney").innerText);
+
+vault += workers;
+
+if(workers === humans + cpus){
+    vault += 10;
+    resultBox.innerHTML += "<br><br>🎉 全員が労働したので金庫に+10$ボーナス！";
+}
+
+document.getElementById("vaultMoney").innerText = vault + "$";
