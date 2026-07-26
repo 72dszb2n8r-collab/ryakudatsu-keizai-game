@@ -137,3 +137,57 @@ startBtn.onclick = function(){
 👮 逮捕`;
 
 };
+// =========================
+// Part2 行動選択
+// =========================
+
+const workBtn = document.getElementById("workBtn");
+const robBtn = document.getElementById("robBtn");
+const ruleActionBtn = document.getElementById("ruleActionBtn");
+const policeBtn = document.getElementById("policeBtn");
+
+let playerAction = "";
+
+workBtn.onclick = function () {
+
+    playerAction = "労働";
+
+    resultBox.innerHTML =
+`あなたは ⚒️ 労働 を選びました！
+
+CPUが行動を選んでいます...`;
+
+};
+
+robBtn.onclick = function () {
+
+    playerAction = "強盗";
+
+    resultBox.innerHTML =
+`あなたは 🥷 強盗 を選びました！
+
+CPUが行動を選んでいます...`;
+
+};
+
+ruleActionBtn.onclick = function () {
+
+    playerAction = "支配";
+
+    resultBox.innerHTML =
+`あなたは 👑 支配 を選びました！
+
+CPUが行動を選んでいます...`;
+
+};
+
+policeBtn.onclick = function () {
+
+    playerAction = "逮捕";
+
+    resultBox.innerHTML =
+`あなたは 👮 逮捕 を選びました！
+
+CPUが行動を選んでいます...`;
+
+};
