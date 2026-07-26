@@ -308,3 +308,40 @@ if(workers === humans + cpus){
 }
 
 document.getElementById("vaultMoney").innerText = vault + "$";
+// 強盗と逮捕
+
+if(robbers > 0){
+
+    if(police > 0){
+
+        resultBox.innerHTML += "<br><br>👮 逮捕成功！";
+
+        resultBox.innerHTML += "<br>🥷 強盗は全員 -3$";
+
+        resultBox.innerHTML += "<br>👮 逮捕した人は +" + (robbers * 2) + "$";
+
+    }else{
+
+        let share = Math.floor(vault / robbers);
+
+        let remain = vault % robbers;
+
+        resultBox.innerHTML += "<br><br>🥷 強盗成功！";
+
+        resultBox.innerHTML += "<br>1人あたり " + share + "$ を獲得！";
+
+        vault = remain;
+
+        document.getElementById("vaultMoney").innerText = vault + "$";
+
+    }
+
+}else{
+
+    if(police > 0){
+
+        resultBox.innerHTML += "<br><br>👮 強盗がいなかったため逮捕失敗！（-2$）";
+
+    }
+
+}
