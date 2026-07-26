@@ -191,3 +191,76 @@ policeBtn.onclick = function () {
 CPUが行動を選んでいます...`;
 
 };
+// =========================
+// Part3 CPU行動
+// =========================
+
+const actions = ["労働","強盗","支配","逮捕"];
+
+function cpuTurn(){
+
+    let text = "";
+
+    for(let i=1;i<=cpus;i++){
+
+        let action = actions[Math.floor(Math.random()*4)];
+
+        text += "🤖CPU" + i + " は 「" + action + "」 を選びました！\n";
+
+    }
+
+    resultBox.innerHTML += "\n\n" + text;
+
+}
+
+workBtn.onclick = function(){
+
+    playerAction = "労働";
+
+    resultBox.innerHTML =
+`あなたは ⚒️ 労働 を選びました！
+
+CPUが行動を選んでいます...`;
+
+    setTimeout(cpuTurn,1000);
+
+};
+
+robBtn.onclick = function(){
+
+    playerAction = "強盗";
+
+    resultBox.innerHTML =
+`あなたは 🥷 強盗 を選びました！
+
+CPUが行動を選んでいます...`;
+
+    setTimeout(cpuTurn,1000);
+
+};
+
+ruleActionBtn.onclick = function(){
+
+    playerAction = "支配";
+
+    resultBox.innerHTML =
+`あなたは 👑 支配 を選びました！
+
+CPUが行動を選んでいます...`;
+
+    setTimeout(cpuTurn,1000);
+
+};
+
+policeBtn.onclick = function(){
+
+    playerAction = "逮捕";
+
+    resultBox.innerHTML =
+`あなたは 👮 逮捕 を選びました！
+
+CPUが行動を選んでいます...`;
+
+    setTimeout(cpuTurn,1000);
+
+};
