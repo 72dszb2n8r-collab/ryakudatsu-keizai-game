@@ -27,6 +27,13 @@ const resultBox = document.getElementById("resultBox");
 let humans = 1;
 let cpus = 7;
 
+// =========================
+// Part6 人間プレイヤー管理
+// =========================
+
+let currentPlayer = 1;
+let humanActions = [];
+
 function updateCount(){
 
     totalCount.innerText = humans + cpus;
