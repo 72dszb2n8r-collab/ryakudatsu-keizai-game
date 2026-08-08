@@ -155,45 +155,55 @@ const policeBtn = document.getElementById("policeBtn");
 
 let playerAction = "";
 
-workBtn.onclick = function () {
+// =========================
+// Part6-3 人間プレイヤーの行動選択
+// =========================
 
-    playerAction = "労働";
+function selectHumanAction(action){
+
+    humanActions[currentPlayer - 1] = action;
 
     resultBox.innerHTML =
-`あなたは ⚒️ 労働 を選びました！
+    `👤 プレイヤー${currentPlayer} は「${action}」を選びました！`;
 
-CPUが行動を選んでいます...`;
+    if(currentPlayer < humans){
 
+        currentPlayer++;
+
+        setTimeout(function(){
+
+            resultBox.innerHTML =
+            `👤 プレイヤー${currentPlayer} の番です！
+
+行動を選んでください！`;
+
+        },500);
+
+    }else{
+
+        resultBox.innerHTML +=
+        `<br><br>🤖 CPUが行動を選んでいます...`;
+
+        setTimeout(cpuTurn,1000);
+
+    }
+}
+
+workBtn.onclick = function(){
+    selectHumanAction("労働");
 };
 
-robBtn.onclick = function () {
-
-    playerAction = "強盗";
-
-    resultBox.innerHTML =
-`あなたは 🥷 強盗 を選びました！
-
-CPUが行動を選んでいます...`;
-
+robBtn.onclick = function(){
+    selectHumanAction("強盗");
 };
 
-ruleActionBtn.onclick = function () {
-
-    playerAction = "支配";
-
-    resultBox.innerHTML =
-`あなたは 👑 支配 を選びました！
-
-CPUが行動を選んでいます...`;
-
+ruleActionBtn.onclick = function(){
+    selectHumanAction("支配");
 };
 
-policeBtn.onclick = function () {
-
-    playerAction = "逮捕";
-
-    resultBox.innerHTML =
-`あなたは 👮 逮捕 を選びました！
+policeBtn.onclick = function(){
+    selectHumanAction("逮捕");
+};
 
 CPUが行動を選んでいます...`;
 
