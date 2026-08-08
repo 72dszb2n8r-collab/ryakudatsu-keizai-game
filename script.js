@@ -133,15 +133,15 @@ startBtn.onclick = function(){
 
     document.getElementById("vaultMoney").innerText = "5$";
 
-    resultBox.innerHTML =
-`ゲーム開始！
+    currentPlayer = 1;
+humanActions = [];
 
-行動を選んでください。
+resultBox.innerHTML =
+`🎮 ゲーム開始！
 
-⚒️ 労働
-🥷 強盗
-👑 支配
-👮 逮捕`;
+👤 プレイヤー${currentPlayer} の番です。
+
+行動を選んでください！`;
 
 };
 // =========================
